@@ -14,16 +14,23 @@ ENTRY = (
     "pillow, not a divorce lawyer."
 )
 
+MIN_CHARS = 1
 MAX_CHARS = 160
 
 
 def validate(text):
     if not text.strip():
         raise ValueError("entry must not be empty")
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         raise ValueError("entry must not contain control characters")
+    if len(text) < MIN_CHARS:
+        raise ValueError("entry must be at least %d character" % MIN_CHARS)
     if len(text) > MAX_CHARS:
         raise ValueError("entry exceeds %d characters" % MAX_CHARS)
     return text
